@@ -5,84 +5,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUTANALISE</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#071426;color:#fff;
-  font-family:Arial,sans-serif
-}
-header{
-  background:#0c2038;padding:22px 12px;
-  text-align:center;border-bottom:2px solid #19d68a
-}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{background:#0c2038;padding:22px 12px;text-align:center;border-bottom:2px solid #19d68a}
 header h1{margin:0;color:#19d68a;font-size:29px}
 header p{color:#b9c9dc;margin:7px 0 0}
 main{max-width:850px;margin:auto;padding:18px 13px}
 h2{color:#19d68a}
 .info{color:#a9bdd2;font-size:13px}
-button{
-  border:0;border-radius:9px;padding:12px 16px;
-  background:#19d68a;color:#061b18;
-  font-weight:bold;cursor:pointer
-}
+button{border:0;border-radius:9px;padding:12px 16px;background:#19d68a;color:#061b18;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 .tabs{display:flex;gap:9px;margin:18px 0}
-.tab{
-  flex:1;background:#102944;color:#b9c9dc;
-  border:1px solid #244563
-}
+.tab{flex:1;background:#102944;color:#b9c9dc;border:1px solid #244563}
 .tab.active{background:#19d68a;color:#061b18}
 .panel{display:none}
 .panel.active{display:block}
-.card{
-  background:#102944;border:1px solid #244563;
-  border-radius:13px;padding:15px;margin:12px 0
-}
-.teams{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:8px;text-align:center;
-  font-weight:bold
-}
+.card{background:#102944;border:1px solid #244563;border-radius:13px;padding:15px;margin:12px 0}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:center;font-weight:bold}
 .team{flex:1;overflow-wrap:anywhere}
 .score{font-size:20px;color:#19d68a;white-space:nowrap}
-.meta,.status{
-  color:#a9bdd2;font-size:12px;
-  margin-top:10px;text-align:center
-}
+.meta,.status{color:#a9bdd2;font-size:12px;margin-top:10px;text-align:center}
 .analyze{width:100%;margin-top:13px}
-#message,#topMessage{
-  color:#b9c9dc;padding:10px 0;font-size:14px
-}
-.rank{
-  display:flex;align-items:center;gap:10px
-}
+#message,#topMessage{color:#b9c9dc;padding:10px 0;font-size:14px}
+.rank{display:flex;align-items:center;gap:10px}
 .rank-number{color:#19d68a;font-size:22px;font-weight:bold}
 .rank-info{flex:1;min-width:0}
 .rank-info strong{display:block;overflow-wrap:anywhere}
 .rank-info small{color:#a9bdd2}
 .rank-percent{color:#19d68a;font-size:19px;font-weight:bold}
 .analysis-title{margin-top:25px}
-.analysis-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;margin-top:14px
-}
-.analysis-card{
-  background:#102944;border:1px solid #244563;
-  border-radius:13px;padding:14px;min-height:135px;
-  overflow-wrap:anywhere
-}
-.analysis-card h3{
-  font-size:14px;margin:0 0 13px;color:#dceafa
-}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.analysis-card{background:#102944;border:1px solid #244563;border-radius:13px;padding:14px;min-height:135px;overflow-wrap:anywhere}
+.analysis-card h3{font-size:14px;margin:0 0 13px;color:#dceafa}
 .analysis-value{font-size:18px;font-weight:bold;color:#19d68a}
 .analysis-note{font-size:12px;color:#a9bdd2;margin-top:9px;line-height:1.5}
 .favorite-percent{font-size:30px;color:#19d68a;font-weight:bold}
-.tip-card{
-  background:#102d43;border:1px solid #19d68a;
-  border-radius:15px;padding:20px;margin-top:15px;
-  min-height:210px
-}
+.tip-card{background:#102d43;border:1px solid #19d68a;border-radius:15px;padding:20px;margin-top:15px;min-height:210px}
 .tip-card h2{text-align:center;margin-top:0}
 .tip-main{text-align:center;font-size:18px;font-weight:bold;margin:18px 0}
 .tip-text{color:#d0dfed;line-height:1.6;font-size:14px}
@@ -92,377 +51,354 @@ button:disabled{opacity:.5}
 .hidden{display:none}
 .back{background:#244563;color:white;margin-top:15px;width:100%}
 footer{text-align:center;color:#7189a4;padding:25px;font-size:12px}
-@media(max-width:360px){
-  .analysis-card{padding:10px}
-  .analysis-card h3{font-size:12px}
-  .analysis-value{font-size:16px}
-}
+@media(max-width:360px){.analysis-card{padding:10px}.analysis-card h3{font-size:12px}.analysis-value{font-size:16px}}
 </style>
 </head>
-
 <body>
 <header>
-  <h1>⚽ FUTANALISE</h1>
-  <p>INTELIGÊNCIA FUTEBOLÍSTICA</p>
+<h1>⚽ FUTANALISE</h1>
+<p>INTELIGÊNCIA FUTEBOLÍSTICA</p>
 </header>
 
 <main>
-  <div class="tabs">
-    <button class="tab active" id="tabTop" onclick="showTab('top')">🏆 TOP 10</button>
-    <button class="tab" id="tabGames" onclick="showTab('games')">⚽ JOGOS DO DIA</button>
-  </div>
+<div class="tabs">
+<button class="tab active" id="tabTop" onclick="showTab('top')">🏆 TOP 10</button>
+<button class="tab" id="tabGames" onclick="showTab('games')">⚽ JOGOS DO DIA</button>
+</div>
 
-  <section id="topPanel" class="panel active">
-    <h2>🏆 TOP 10 MELHORES JOGOS</h2>
-    <p class="info">Ordenados pelo maior percentual de favoritismo informado pela API.</p>
-    <button onclick="loadTop10()">↻ Atualizar TOP 10</button>
-    <div id="topMessage">Carregando ranking...</div>
-    <div id="topGames"></div>
-  </section>
+<section id="topPanel" class="panel active">
+<h2>🏆 TOP 10 MELHORES JOGOS</h2>
+<p class="info">Ordenados pelo maior percentual de favoritismo informado pela API.</p>
+<button onclick="loadTop10()">↻ Atualizar TOP 10</button>
+<div id="topMessage">Carregando ranking...</div>
+<div id="topGames"></div>
+</section>
 
-  <section id="gamesPanel" class="panel">
-    <h2>⚽ JOGOS DE HOJE</h2>
-    <p class="info">Partidas fornecidas pela API-Football.</p>
-    <button onclick="loadGames()">↻ Atualizar jogos</button>
-    <div id="message">Carregando partidas...</div>
-    <div id="games"></div>
-  </section>
+<section id="gamesPanel" class="panel">
+<h2>⚽ JOGOS DE HOJE</h2>
+<p class="info">Partidas fornecidas pela API-Football.</p>
+<button onclick="loadGames()">↻ Atualizar jogos</button>
+<div id="message">Carregando partidas...</div>
+<div id="games"></div>
+</section>
 
-  <section id="analysisPanel" class="hidden">
-    <button class="back" onclick="backToGames()">← VOLTAR AOS JOGOS</button>
-    <h2 class="analysis-title">📊 ANÁLISE DA PARTIDA</h2>
-    <div id="matchTitle" class="card"></div>
-    <div id="analysisStatus" class="info">Consultando informações...</div>
+<section id="analysisPanel" class="hidden">
+<button class="back" onclick="backToGames()">← VOLTAR AOS JOGOS</button>
+<h2 class="analysis-title">📊 ANÁLISE DA PARTIDA</h2>
+<div id="matchTitle" class="card"></div>
+<div id="analysisStatus" class="info">Consultando informações...</div>
 
-    <div class="analysis-grid">
-      <div class="analysis-card">
-        <h3>⚽ GOLS</h3>
-        <div class="analysis-value" id="goalsValue">Aguardando...</div>
-        <div class="analysis-note" id="goalsNote"></div>
-      </div>
+<div class="analysis-grid">
+<div class="analysis-card">
+<h3>⚽ GOLS</h3>
+<div class="analysis-value" id="goalsValue">Aguardando...</div>
+<div class="analysis-note" id="goalsNote"></div>
+</div>
+<div class="analysis-card">
+<h3>🟨 CARTÕES</h3>
+<div class="analysis-value" id="cardsValue">Consultando...</div>
+<div class="analysis-note" id="cardsNote"></div>
+</div>
+<div class="analysis-card">
+<h3>🚩 ESCANTEIOS</h3>
+<div class="analysis-value" id="cornersValue">Sem dados</div>
+<div class="analysis-note" id="cornersNote">A API atual não fornece dados suficientes para esta análise.</div>
+</div>
+<div class="analysis-card">
+<h3>🏆 TIME FAVORITO</h3>
+<div class="analysis-value" id="favoriteValue">Aguardando...</div>
+<div class="favorite-percent" id="favoritePercent">—</div>
+<div class="analysis-note" id="favoriteNote">Percentual de favoritismo informado pela API.</div>
+</div>
+</div>
 
-      <div class="analysis-card">
-        <h3>🟨 CARTÕES</h3>
-        <div class="analysis-value" id="cardsValue">Consultando...</div>
-        <div class="analysis-note" id="cardsNote"></div>
-      </div>
-
-      <div class="analysis-card">
-        <h3>🚩 ESCANTEIOS</h3>
-        <div class="analysis-value" id="cornersValue">Sem dados</div>
-        <div class="analysis-note" id="cornersNote">
-          A API atual não fornece dados suficientes para esta análise.
-        </div>
-      </div>
-
-      <div class="analysis-card">
-        <h3>🏆 TIME FAVORITO</h3>
-        <div class="analysis-value" id="favoriteValue">Aguardando...</div>
-        <div class="favorite-percent" id="favoritePercent">—</div>
-        <div class="analysis-note" id="favoriteNote">
-          Percentual de favoritismo informado pela API.
-        </div>
-      </div>
-    </div>
-
-    <div class="tip-card">
-      <h2>💡 DICA DA API</h2>
-      <div class="tip-main" id="tipMain">Consultando previsão...</div>
-      <div class="tip-text" id="tipText"></div>
-      <div class="tip-percent">
-        <span>🏠 CASA<b id="percentHome">—</b></span>
-        <span>🤝 EMPATE<b id="percentDraw">—</b></span>
-        <span>✈️ FORA<b id="percentAway">—</b></span>
-      </div>
-    </div>
-
-    <button class="back" onclick="backToGames()">← VOLTAR AOS JOGOS</button>
-  </section>
+<div class="tip-card">
+<h2>💡 DICA DA API</h2>
+<div class="tip-main" id="tipMain">Consultando previsão...</div>
+<div class="tip-text" id="tipText"></div>
+<div class="tip-percent">
+<span>🏠 CASA<b id="percentHome">—</b></span>
+<span>🤝 EMPATE<b id="percentDraw">—</b></span>
+<span>✈️ FORA<b id="percentAway">—</b></span>
+</div>
+</div>
+<button class="back" onclick="backToGames()">← VOLTAR AOS JOGOS</button>
+</section>
 </main>
 
 <footer>FUTANALISE © 2026</footer>
 
 <script>
-let currentTab = "top";
-
 function showTab(tab){
-  currentTab = tab;
-  document.getElementById("topPanel").classList.toggle("active",tab==="top");
-  document.getElementById("gamesPanel").classList.toggle("active",tab==="games");
-  document.getElementById("tabTop").classList.toggle("active",tab==="top");
-  document.getElementById("tabGames").classList.toggle("active",tab==="games");
-  document.getElementById("analysisPanel").classList.add("hidden");
+document.getElementById("topPanel").classList.toggle("active",tab==="top");
+document.getElementById("gamesPanel").classList.toggle("active",tab==="games");
+document.getElementById("tabTop").classList.toggle("active",tab==="top");
+document.getElementById("tabGames").classList.toggle("active",tab==="games");
+document.getElementById("analysisPanel").classList.add("hidden");
 }
 
 function backToGames(){
-  document.getElementById("analysisPanel").classList.add("hidden");
-  showTab("games");
+document.getElementById("analysisPanel").classList.add("hidden");
+showTab("games");
 }
 
 function numeroPercentual(valor){
-  if(valor===null || valor===undefined || valor==="") return null;
-  const n=parseFloat(String(valor).replace("%","").replace(",","."));
-  return Number.isFinite(n) ? n : null;
+if(valor===null||valor===undefined||valor==="")return null;
+const n=parseFloat(String(valor).replace("%","").replace(",","."));
+return Number.isFinite(n)?n:null;
 }
 
 function formatarPercentual(valor){
-  const n=numeroPercentual(valor);
-  return n===null ? "—" : n+"%";
+const n=numeroPercentual(valor);
+return n===null?"—":n+"%";
 }
 
-function limparTexto(valor){
-  return String(valor ?? "—");
+function escapar(valor){
+return String(valor??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function extrairJogos(data){
+if(Array.isArray(data))return data;
+if(Array.isArray(data?.response))return data.response;
+if(Array.isArray(data?.data?.response))return data.data.response;
+if(Array.isArray(data?.fixtures))return data.fixtures;
+return [];
 }
 
 async function loadGames(){
-  const games=document.getElementById("games");
-  const message=document.getElementById("message");
-  games.innerHTML="";
-  message.textContent="Buscando partidas...";
+const games=document.getElementById("games");
+const message=document.getElementById("message");
+games.innerHTML="";
+message.textContent="Buscando partidas...";
 
-  try{
-    const response=await fetch("/api/fixtures");
-    const data=await response.json();
+try{
+const response=await fetch("/api/fixtures?refresh="+Date.now(),{cache:"no-store"});
+const data=await response.json();
 
-    if(!response.ok) throw new Error(data.message || data.error || "Erro ao buscar jogos.");
+if(!response.ok)throw new Error(data.error||"Erro ao buscar jogos.");
 
-    if(!data.response || data.response.length===0){
-      message.textContent="Nenhuma partida encontrada para hoje.";
-      return;
-    }
+const lista=extrairJogos(data);
+if(!lista.length){
+message.textContent="A API respondeu, mas não trouxe partidas. Toque em Atualizar jogos para tentar novamente.";
+return;
+}
 
-    message.textContent=data.response.length+" partidas encontradas.";
+message.textContent=lista.length+" partidas encontradas.";
 
-    data.response.forEach(item=>{
-      const fixture=item.fixture || {};
-      const teams=item.teams || {};
-      const goals=item.goals || {};
-      const date=fixture.date ? new Date(fixture.date) : null;
+lista.forEach(item=>{
+const fixture=item.fixture||{};
+const teams=item.teams||{};
+const goals=item.goals||{};
+const date=fixture.date?new Date(fixture.date):null;
 
-      const card=document.createElement("div");
-      card.className="card";
+const card=document.createElement("div");
+card.className="card";
 
-      const row=document.createElement("div");
-      row.className="teams";
+const row=document.createElement("div");
+row.className="teams";
 
-      const home=document.createElement("div");
-      home.className="team";
-      home.textContent=teams.home?.name || "Casa";
+const home=document.createElement("div");
+home.className="team";
+home.textContent=teams.home?.name||"Casa";
 
-      const score=document.createElement("div");
-      score.className="score";
-      score.textContent=(goals.home ?? "-")+" x "+(goals.away ?? "-");
+const score=document.createElement("div");
+score.className="score";
+score.textContent=(goals.home??"-")+" x "+(goals.away??"-");
 
-      const away=document.createElement("div");
-      away.className="team";
-      away.textContent=teams.away?.name || "Fora";
+const away=document.createElement("div");
+away.className="team";
+away.textContent=teams.away?.name||"Fora";
+row.append(home,score,away);
 
-      row.append(home,score,away);
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=(item.league?.name||"Campeonato")+
+(date?" • "+date.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):"");
 
-      const meta=document.createElement("div");
-      meta.className="meta";
-      meta.textContent=(item.league?.name || "Campeonato")+
-        (date ? " • "+date.toLocaleString("pt-BR") : "");
+const status=document.createElement("div");
+status.className="status";
+status.textContent=fixture.status?.long||"";
 
-      const status=document.createElement("div");
-      status.className="status";
-      status.textContent=fixture.status?.long || "";
+const btn=document.createElement("button");
+btn.className="analyze";
+btn.textContent="📊 ANALISAR JOGO";
+btn.onclick=()=>analisarPorId(fixture.id,teams.home?.name,teams.away?.name);
 
-      const btn=document.createElement("button");
-      btn.className="analyze";
-      btn.textContent="📊 ANALISAR JOGO";
-      btn.onclick=()=>analisarPorId(fixture.id,teams.home?.name,teams.away?.name);
-
-      card.append(row,meta,status,btn);
-      games.appendChild(card);
-    });
-  }catch(error){
-    message.textContent="Não foi possível carregar os jogos: "+error.message;
-  }
+card.append(row,meta,status,btn);
+games.appendChild(card);
+});
+}catch(error){
+message.textContent="Erro ao carregar jogos: "+error.message;
+}
 }
 
 async function loadTop10(){
-  const box=document.getElementById("topGames");
-  const message=document.getElementById("topMessage");
-  box.innerHTML="";
-  message.textContent="Buscando os melhores jogos...";
+const box=document.getElementById("topGames");
+const message=document.getElementById("topMessage");
+box.innerHTML="";
+message.textContent="Buscando os melhores jogos...";
 
-  try{
-    const response=await fetch("/api/top10");
-    const data=await response.json();
+try{
+const response=await fetch("/api/top10?refresh="+Date.now(),{cache:"no-store"});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Erro ao buscar TOP 10.");
 
-    if(!response.ok) throw new Error(data.error || "Erro ao buscar TOP 10.");
+const ranking=data.ranking||[];
+if(!ranking.length){
+message.textContent="Nenhum jogo com previsão disponível neste momento.";
+return;
+}
 
-    const ranking=data.ranking || [];
+message.textContent=ranking.length+" jogos encontrados.";
 
-    if(!ranking.length){
-      message.textContent="Nenhum jogo com previsão disponível neste momento.";
-      return;
-    }
+ranking.forEach((jogo,index)=>{
+const card=document.createElement("div");
+card.className="card";
+const row=document.createElement("div");
+row.className="rank";
 
-    message.textContent=ranking.length+" jogos encontrados.";
+const number=document.createElement("div");
+number.className="rank-number";
+number.textContent="#"+(index+1);
 
-    ranking.forEach((jogo,index)=>{
-      const card=document.createElement("div");
-      card.className="card";
+const info=document.createElement("div");
+info.className="rank-info";
+const name=document.createElement("strong");
+name.textContent=(jogo.casa||"Casa")+" x "+(jogo.fora||"Fora");
+const league=document.createElement("small");
+league.textContent=jogo.campeonato||"Campeonato";
+info.append(name,league);
 
-      const row=document.createElement("div");
-      row.className="rank";
+const percent=document.createElement("div");
+percent.className="rank-percent";
+percent.textContent=formatarPercentual(jogo.nota);
+row.append(number,info,percent);
+card.appendChild(row);
 
-      const number=document.createElement("div");
-      number.className="rank-number";
-      number.textContent="#"+(index+1);
-
-      const info=document.createElement("div");
-      info.className="rank-info";
-
-      const name=document.createElement("strong");
-      name.textContent=(jogo.casa || "Casa")+" x "+(jogo.fora || "Fora");
-
-      const league=document.createElement("small");
-      league.textContent=jogo.campeonato || "Campeonato";
-
-      info.append(name,league);
-
-      const percent=document.createElement("div");
-      percent.className="rank-percent";
-      percent.textContent=formatarPercentual(jogo.nota);
-
-      row.append(number,info,percent);
-      card.appendChild(row);
-
-      const btn=document.createElement("button");
-      btn.className="analyze";
-      btn.textContent="📊 ANALISAR JOGO";
-      btn.onclick=()=>analisarPorId(jogo.fixture,jogo.casa,jogo.fora);
-
-      card.appendChild(btn);
-      box.appendChild(card);
-    });
-  }catch(error){
-    message.textContent="Não foi possível carregar o TOP 10: "+error.message;
-  }
+const btn=document.createElement("button");
+btn.className="analyze";
+btn.textContent="📊 ANALISAR JOGO";
+btn.onclick=()=>analisarPorId(jogo.fixture,jogo.casa,jogo.fora);
+card.appendChild(btn);
+box.appendChild(card);
+});
+}catch(error){
+message.textContent="Não foi possível carregar o TOP 10: "+error.message;
+}
 }
 
 async function analisarPorId(id,casa,fora){
-  if(!id){
-    alert("ID da partida não encontrado.");
-    return;
-  }
+if(!id){alert("ID da partida não encontrado.");return;}
 
-  document.getElementById("topPanel").classList.remove("active");
-  document.getElementById("gamesPanel").classList.remove("active");
-  document.getElementById("analysisPanel").classList.remove("hidden");
+document.getElementById("topPanel").classList.remove("active");
+document.getElementById("gamesPanel").classList.remove("active");
+document.getElementById("analysisPanel").classList.remove("hidden");
 
-  document.getElementById("matchTitle").textContent=(casa || "Casa")+" x "+(fora || "Fora");
-  document.getElementById("analysisStatus").textContent="Consultando análise da API...";
-  document.getElementById("goalsValue").textContent="Consultando...";
-  document.getElementById("goalsNote").textContent="";
-  document.getElementById("cardsValue").textContent="Consultando...";
-  document.getElementById("cardsNote").textContent="";
-  document.getElementById("cornersValue").textContent="Sem dados";
-  document.getElementById("favoriteValue").textContent="Aguardando...";
-  document.getElementById("favoritePercent").textContent="—";
-  document.getElementById("tipMain").textContent="Consultando previsão...";
-  document.getElementById("tipText").textContent="";
-  document.getElementById("percentHome").textContent="—";
-  document.getElementById("percentDraw").textContent="—";
-  document.getElementById("percentAway").textContent="—";
+document.getElementById("matchTitle").textContent=(casa||"Casa")+" x "+(fora||"Fora");
+document.getElementById("analysisStatus").textContent="Consultando análise da API...";
+document.getElementById("goalsValue").textContent="Consultando...";
+document.getElementById("goalsNote").textContent="";
+document.getElementById("cardsValue").textContent="Consultando...";
+document.getElementById("cardsNote").textContent="";
+document.getElementById("cornersValue").textContent="Sem dados";
+document.getElementById("favoriteValue").textContent="Aguardando...";
+document.getElementById("favoritePercent").textContent="—";
+document.getElementById("tipMain").textContent="Consultando previsão...";
+document.getElementById("tipText").textContent="";
+document.getElementById("percentHome").textContent="—";
+document.getElementById("percentDraw").textContent="—";
+document.getElementById("percentAway").textContent="—";
 
-  try{
-    const response=await fetch("/api/analysis?fixture="+encodeURIComponent(id));
-    const data=await response.json();
+try{
+const response=await fetch("/api/analysis?fixture="+encodeURIComponent(id),{cache:"no-store"});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Previsão indisponível.");
 
-    if(!response.ok) throw new Error(data.error || "Previsão indisponível.");
+const previsao=data.predictions||{};
+const gols=previsao.goals||{};
+const percent=previsao.percent||{};
 
-    const previsao=data.predictions || {};
-    const gols=previsao.goals || {};
-    const percent=previsao.percent || {};
+const pCasa=numeroPercentual(percent.home);
+const pEmpate=numeroPercentual(percent.draw);
+const pFora=numeroPercentual(percent.away);
 
-    const pCasa=numeroPercentual(percent.home);
-    const pEmpate=numeroPercentual(percent.draw);
-    const pFora=numeroPercentual(percent.away);
+document.getElementById("percentHome").textContent=formatarPercentual(percent.home);
+document.getElementById("percentDraw").textContent=formatarPercentual(percent.draw);
+document.getElementById("percentAway").textContent=formatarPercentual(percent.away);
 
-    document.getElementById("percentHome").textContent=formatarPercentual(percent.home);
-    document.getElementById("percentDraw").textContent=formatarPercentual(percent.draw);
-    document.getElementById("percentAway").textContent=formatarPercentual(percent.away);
+const favoritos=[
+{nome:casa||"Time da casa",valor:pCasa},
+{nome:"Empate",valor:pEmpate},
+{nome:fora||"Time visitante",valor:pFora}
+].filter(item=>item.valor!==null).sort((a,b)=>b.valor-a.valor);
 
-    const favoritos=[
-      {nome:casa || "Time da casa",valor:pCasa},
-      {nome:"Empate",valor:pEmpate},
-      {nome:fora || "Time visitante",valor:pFora}
-    ].filter(item=>item.valor!==null).sort((a,b)=>b.valor-a.valor);
+if(favoritos.length){
+const melhor=favoritos[0];
+if(melhor.nome==="Empate"){
+document.getElementById("favoriteValue").textContent="Sem time favorito claro";
+document.getElementById("favoritePercent").textContent=melhor.valor+"%";
+document.getElementById("favoriteNote").textContent="Empate tem o maior percentual indicado pela API.";
+}else{
+document.getElementById("favoriteValue").textContent=melhor.nome;
+document.getElementById("favoritePercent").textContent=melhor.valor+"%";
+document.getElementById("favoriteNote").textContent="Favoritismo informado pela API. Não é garantia de resultado.";
+}
+}else{
+document.getElementById("favoriteValue").textContent="Sem dados";
+document.getElementById("favoriteNote").textContent="A API não informou percentuais.";
+}
 
-    if(favoritos.length){
-      const melhor=favoritos[0];
-      if(melhor.nome==="Empate"){
-        document.getElementById("favoriteValue").textContent="Sem time favorito claro";
-        document.getElementById("favoritePercent").textContent=melhor.valor+"%";
-        document.getElementById("favoriteNote").textContent="O empate tem o maior percentual indicado pela API.";
-      }else{
-        document.getElementById("favoriteValue").textContent=melhor.nome;
-        document.getElementById("favoritePercent").textContent=melhor.valor+"%";
-        document.getElementById("favoriteNote").textContent="Favoritismo informado pela API. Não é garantia de resultado.";
-      }
-    }else{
-      document.getElementById("favoriteValue").textContent="Sem dados";
-      document.getElementById("favoriteNote").textContent="A API não informou percentuais para esta partida.";
-    }
+const golsCasa=gols.home??"—";
+const golsFora=gols.away??"—";
+if(golsCasa!=="—"||golsFora!=="—"){
+document.getElementById("goalsValue").textContent=golsCasa+" x "+golsFora;
+document.getElementById("goalsNote").textContent="Estimativa de gols da API; não é entrada automática.";
+}else{
+document.getElementById("goalsValue").textContent="Sem previsão";
+document.getElementById("goalsNote").textContent="A API não forneceu estimativa de gols.";
+}
 
-    const golsCasa=gols.home ?? "—";
-    const golsFora=gols.away ?? "—";
-    if(golsCasa!=="—" || golsFora!=="—"){
-      document.getElementById("goalsValue").textContent=golsCasa+" x "+golsFora;
-      document.getElementById("goalsNote").textContent="Estimativa de gols: casa x visitante. Não é uma entrada automática.";
-    }else{
-      document.getElementById("goalsValue").textContent="Sem previsão";
-      document.getElementById("goalsNote").textContent="A API não forneceu estimativa de gols.";
-    }
+document.getElementById("tipMain").textContent=
+favoritos.length&&favoritos[0].nome!=="Empate"
+?favoritos[0].nome+" é o favorito"
+:"Confira os percentuais da API";
 
-    const dica=previsao.advice || "A API não forneceu uma dica para esta partida.";
-    document.getElementById("tipMain").textContent=
-      favoritos.length && favoritos[0].nome!=="Empate"
-      ? favoritos[0].nome+" é o favorito"
-      : "Confira os percentuais da API";
+document.getElementById("tipText").textContent=
+previsao.advice||"A API não forneceu uma dica para esta partida.";
+document.getElementById("analysisStatus").textContent="Previsão da API carregada.";
 
-    document.getElementById("tipText").textContent=dica;
-    document.getElementById("analysisStatus").textContent="Previsão da API carregada.";
+try{
+const cardResponse=await fetch("/api/cards?fixture="+encodeURIComponent(id),{cache:"no-store"});
+const cardData=await cardResponse.json();
 
-    // Consulta de médias históricas de cartões.
-    // Esta consulta pode consumir 3 requisições da API-Football.
-    try{
-      const cardResponse=await fetch("/api/cards?fixture="+encodeURIComponent(id));
-      const cardData=await cardResponse.json();
-
-      if(cardResponse.ok && cardData.analise?.disponivel){
-        document.getElementById("cardsValue").textContent=
-          cardData.analise.mediaAmarelosSomada+" amarelos/jogo";
-        document.getElementById("cardsNote").textContent=
-          "Média histórica somada dos dois times. "+
-          (cardData.analise.observacao || "Não é previsão garantida.");
-      }else{
-        document.getElementById("cardsValue").textContent="Sem entrada";
-        document.getElementById("cardsNote").textContent=
-          "Não há estatísticas completas de cartões para os dois times.";
-      }
-    }catch(error){
-      document.getElementById("cardsValue").textContent="Sem dados";
-      document.getElementById("cardsNote").textContent="Não foi possível consultar os cartões.";
-    }
-
-  }catch(error){
-    document.getElementById("analysisStatus").textContent=error.message;
-    document.getElementById("goalsValue").textContent="Sem previsão";
-    document.getElementById("favoriteValue").textContent="Sem dados";
-    document.getElementById("tipMain").textContent="Previsão indisponível";
-    document.getElementById("tipText").textContent=error.message;
-    document.getElementById("cardsValue").textContent="Sem dados";
-  }
+if(cardResponse.ok&&cardData.analise?.disponivel){
+document.getElementById("cardsValue").textContent=
+cardData.analise.mediaAmarelosSomada+" amarelos/jogo";
+document.getElementById("cardsNote").textContent=
+"Média histórica somada dos dois times. Não é previsão garantida.";
+}else{
+document.getElementById("cardsValue").textContent="Sem entrada";
+document.getElementById("cardsNote").textContent="Não há estatísticas completas de cartões.";
+}
+}catch(error){
+document.getElementById("cardsValue").textContent="Sem dados";
+document.getElementById("cardsNote").textContent="Não foi possível consultar os cartões.";
+}
+}catch(error){
+document.getElementById("analysisStatus").textContent=error.message;
+document.getElementById("goalsValue").textContent="Sem previsão";
+document.getElementById("favoriteValue").textContent="Sem dados";
+document.getElementById("tipMain").textContent="Previsão indisponível";
+document.getElementById("tipText").textContent=error.message;
+document.getElementById("cardsValue").textContent="Sem dados";
+}
 }
 
 loadTop10();
 loadGames();
 </script>
 </body>
-      </html>
+  </html>
   
