@@ -4,118 +4,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FUTANALISE</title>
+<title>FUTANALISE | Inteligência Futebolística</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#050d19;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #294158;padding-bottom:20px;
-}
-.logo{color:#00d58a;font-size:25px;font-weight:bold}
-.online{color:#00d58a;background:#073b2c;padding:8px 12px;border-radius:20px}
-h1{font-size:32px;margin-top:35px}
-p{color:#9eb1c4}
-h2{margin-top:35px}
-.jogo{
- background:#142a40;border:1px solid #25435e;
- border-radius:16px;padding:20px;margin:15px 0;
-}
-.info{display:flex;justify-content:space-between;color:#9eb1c4;font-size:13px}
-.times{
- display:flex;justify-content:space-between;
- align-items:center;margin:25px 0;font-size:19px;font-weight:bold;
-}
-.vs{color:#00d58a;font-size:22px}
-button{
- background:#00cf82;color:#042116;border:0;
- border-radius:10px;padding:12px 18px;
- font-weight:bold;cursor:pointer;
-}
-.card{
- background:#0d1c2d;padding:18px;
- border:1px solid #25435e;border-radius:15px;margin-top:15px;
-}
-footer{margin-top:35px;color:#71869a;font-size:12px}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{background:#0c2038;padding:22px 16px;text-align:center;border-bottom:2px solid #19d68a}
+h1{margin:0;color:#19d68a;font-size:30px}
+header p{color:#b9c9dc;margin:7px 0 0}
+main{max-width:850px;margin:auto;padding:20px 14px}
+h2{color:#19d68a}
+.info{color:#a9bdd2;font-size:14px}
+.card{background:#102944;border:1px solid #244563;border-radius:12px;padding:17px;margin:14px 0}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:center;font-weight:bold}
+.team{flex:1}
+.score{font-size:21px;color:#19d68a;white-space:nowrap}
+.meta{color:#a9bdd2;font-size:13px;margin-top:12px;text-align:center}
+.status{color:#19d68a;font-size:12px;text-align:center;margin-top:9px}
+button{background:#19d68a;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+#message{color:#a9bdd2;padding:15px 0}
+footer{text-align:center;color:#7189a4;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
- <div>
-  <div class="logo">⚽ FUTANALISE</div>
-  <small style="color:#9eb1c4">INTELIGÊNCIA FUTEBOLÍSTICA</small>
- </div>
- <span class="online">● ONLINE</span>
+<h1>⚽ FUTANALISE</h1>
+<p>INTELIGÊNCIA FUTEBOLÍSTICA</p>
 </header>
 
-<h1>Jogos do dia</h1>
-<p>SELECIONE UMA PARTIDA PARA VER A ANÁLISE</p>
+<main>
+<h2>📊 Jogos de Futebol</h2>
+<p class="info">Partidas fornecidas pela API-Football.</p>
+<button onclick="loadGames()">↻ Atualizar jogos</button>
+<div id="message">Carregando partidas...</div>
+<div id="games"></div>
+</main>
 
-<div class="jogo">
- <div class="info">
-  <span>EXEMPLO · CAMPEONATO</span>
-  <span>16:30</span>
- </div>
- <div class="times">
-  <span>Arsenal</span>
-  <span class="vs">VS</span>
-  <span>Chelsea</span>
- </div>
- <button onclick="analisar('Arsenal','Chelsea')">VER ANÁLISE</button>
-</div>
-
-<div class="jogo">
- <div class="info">
-  <span>EXEMPLO · CAMPEONATO</span>
-  <span>17:00</span>
- </div>
- <div class="times">
-  <span>Barcelona</span>
-  <span class="vs">VS</span>
-  <span>Sevilla</span>
- </div>
- <button onclick="analisar('Barcelona','Sevilla')">VER ANÁLISE</button>
-</div>
-
-<div class="jogo">
- <div class="info">
-  <span>EXEMPLO · CAMPEONATO</span>
-  <span>19:00</span>
- </div>
- <div class="times">
-  <span>Flamengo</span>
-  <span class="vs">VS</span>
-  <span>Palmeiras</span>
- </div>
- <button onclick="analisar('Flamengo','Palmeiras')">VER ANÁLISE</button>
-</div>
-
-<div class="card">
- <h2>📊 Estatísticas</h2>
- <p>Em breve: gols, escanteios, cartões e finalizações.</p>
-</div>
-
-<div class="card">
- <h2>🎯 Probabilidades</h2>
- <p>Em breve: cálculos baseados em dados reais das equipes.</p>
-</div>
-
-<footer>
- FUTANALISE © 2026<br>
- Prévia demonstrativa. Jogos ilustrativos, sem dados ao vivo.
-</footer>
+<footer>FUTANALISE © 2026</footer>
 
 <script>
-function analisar(time1,time2){
- alert("Análise de "+time1+" x "+time2+
- "\n\nEm breve, estatísticas e probabilidades reais!");
-}
-</script>
+async function loadGames(){
+ const games=document.getElementById("games");
+ const message=document.getElementById("message");
+ games.innerHTML="";
+ message.textContent="Buscando partidas...";
 
+ try{
+  const response=await fetch("/api/fixtures");
+  const data=await response.json();
+
+  if(!response.ok) throw new Error(data.message || data.error || "Erro ao buscar jogos.");
+
+  if(!data.response || data.response.length===0){
+   message.textContent="Nenhuma partida encontrada para hoje.";
+   return;
+  }
+
+  message.textContent=data.response.length+" partidas encontradas.";
+
+  data.response.forEach(item=>{
+   const fixture=item.fixture;
+   const teams=item.teams;
+   const goals=item.goals;
+   const date=new Date(fixture.date);
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   const row=document.createElement("div");
+   row.className="teams";
+
+   const home=document.createElement("div");
+   home.className="team";
+   home.textContent=teams.home.name;
+
+   const score=document.createElement("div");
+   score.className="score";
+   score.textContent=(goals.home ?? "-")+" x "+(goals.away ?? "-");
+
+   const away=document.createElement("div");
+   away.className="team";
+   away.textContent=teams.away.name;
+
+   row.append(home,score,away);
+
+   const meta=document.createElement("div");
+   meta.className="meta";
+   meta.textContent=item.league.name+" • "+date.toLocaleString("pt-BR");
+
+   const status=document.createElement("div");
+   status.className="status";
+   status.textContent=fixture.status.long;
+
+   card.append(row,meta,status);
+   games.appendChild(card);
+  });
+
+ }catch(error){
+  message.textContent="Não foi possível carregar os jogos: "+error.message;
+ }
+}
+
+loadGames();
+</script>
 </body>
-  </html>
-  
+ </html>
+ 
