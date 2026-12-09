@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTANALISE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050d19;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #294158;padding-bottom:20px;
+}
+.logo{color:#00d58a;font-size:25px;font-weight:bold}
+.online{color:#00d58a;background:#073b2c;padding:8px 12px;border-radius:20px}
+h1{font-size:32px;margin-top:35px}
+p{color:#9eb1c4}
+h2{margin-top:35px}
+.jogo{
+ background:#142a40;border:1px solid #25435e;
+ border-radius:16px;padding:20px;margin:15px 0;
+}
+.info{display:flex;justify-content:space-between;color:#9eb1c4;font-size:13px}
+.times{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:25px 0;font-size:19px;font-weight:bold;
+}
+.vs{color:#00d58a;font-size:22px}
+button{
+ background:#00cf82;color:#042116;border:0;
+ border-radius:10px;padding:12px 18px;
+ font-weight:bold;cursor:pointer;
+}
+.card{
+ background:#0d1c2d;padding:18px;
+ border:1px solid #25435e;border-radius:15px;margin-top:15px;
+}
+footer{margin-top:35px;color:#71869a;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">⚽ FUTANALISE</div>
+  <small style="color:#9eb1c4">INTELIGÊNCIA FUTEBOLÍSTICA</small>
+ </div>
+ <span class="online">● ONLINE</span>
+</header>
+
+<h1>Jogos do dia</h1>
+<p>SELECIONE UMA PARTIDA PARA VER A ANÁLISE</p>
+
+<div class="jogo">
+ <div class="info">
+  <span>EXEMPLO · CAMPEONATO</span>
+  <span>16:30</span>
+ </div>
+ <div class="times">
+  <span>Arsenal</span>
+  <span class="vs">VS</span>
+  <span>Chelsea</span>
+ </div>
+ <button onclick="analisar('Arsenal','Chelsea')">VER ANÁLISE</button>
+</div>
+
+<div class="jogo">
+ <div class="info">
+  <span>EXEMPLO · CAMPEONATO</span>
+  <span>17:00</span>
+ </div>
+ <div class="times">
+  <span>Barcelona</span>
+  <span class="vs">VS</span>
+  <span>Sevilla</span>
+ </div>
+ <button onclick="analisar('Barcelona','Sevilla')">VER ANÁLISE</button>
+</div>
+
+<div class="jogo">
+ <div class="info">
+  <span>EXEMPLO · CAMPEONATO</span>
+  <span>19:00</span>
+ </div>
+ <div class="times">
+  <span>Flamengo</span>
+  <span class="vs">VS</span>
+  <span>Palmeiras</span>
+ </div>
+ <button onclick="analisar('Flamengo','Palmeiras')">VER ANÁLISE</button>
+</div>
+
+<div class="card">
+ <h2>📊 Estatísticas</h2>
+ <p>Em breve: gols, escanteios, cartões e finalizações.</p>
+</div>
+
+<div class="card">
+ <h2>🎯 Probabilidades</h2>
+ <p>Em breve: cálculos baseados em dados reais das equipes.</p>
+</div>
+
+<footer>
+ FUTANALISE © 2026<br>
+ Prévia demonstrativa. Jogos ilustrativos, sem dados ao vivo.
+</footer>
+
+<script>
+function analisar(time1,time2){
+ alert("Análise de "+time1+" x "+time2+
+ "\n\nEm breve, estatísticas e probabilidades reais!");
+}
+</script>
+
+</body>
+  </html>
+  
