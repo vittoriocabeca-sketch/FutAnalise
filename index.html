@@ -11,22 +11,28 @@ body{margin:0;background:#050d19;color:white;font-family:Arial,sans-serif;paddin
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #294158;padding-bottom:18px}
 .logo{color:#00d58a;font-size:25px;font-weight:bold}
 .online{color:#00d58a;background:#073b2c;padding:8px 12px;border-radius:20px;font-size:12px}
-h1{font-size:28px;margin-top:30px}
+h1{font-size:26px;margin-top:28px}
+h2{font-size:21px;color:#00d58a}
 p{color:#9eb1c4;line-height:1.5}
+.secao{margin-top:28px}
 .jogo,.card{background:#142a40;border:1px solid #25435e;border-radius:15px;padding:17px;margin:15px 0}
+.top-jogo{background:#102b3d;border:1px solid #087d5b}
+.posicao{color:#00d58a;font-size:19px;font-weight:bold;margin-bottom:12px}
 .info{display:flex;justify-content:space-between;gap:10px;color:#9eb1c4;font-size:12px}
 .times{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 0;font-weight:bold}
 .times span{max-width:42%;overflow-wrap:anywhere}
 .vs{color:#00d58a}
+.nota{font-size:23px;color:#00d58a;font-weight:bold}
 button{background:#00cf82;color:#042116;border:0;border-radius:10px;padding:13px 16px;font-weight:bold;cursor:pointer;width:100%}
 button:disabled{opacity:.6}
 .resultado{display:none;background:#091a2b;border:1px solid #31516c;border-radius:12px;padding:14px;margin-top:14px;line-height:1.6}
 .resultado p{margin:8px 0}
-.muted{color:#9eb1c4}
+.muted{color:#9eb1c4;font-size:12px}
 footer{margin-top:35px;color:#71869a;font-size:12px;text-align:center}
 </style>
 </head>
 <body>
+
 <header>
   <div>
     <div class="logo">⚽ FUTANALISE</div>
@@ -35,10 +41,18 @@ footer{margin-top:35px;color:#71869a;font-size:12px;text-align:center}
   <span class="online">● ONLINE</span>
 </header>
 
-<h1>Jogos do dia</h1>
-<p>Jogos reais disponíveis na API. Escolha uma partida para consultar a previsão.</p>
-<button onclick="carregarJogos()">ATUALIZAR JOGOS</button>
-<div id="lista"><p>Carregando partidas...</p></div>
+<section class="secao">
+  <h1>🏆 TOP 10 MELHORES JOGOS</h1>
+  <p>Partidas ordenadas pelo maior percentual de favoritismo informado pela API.</p>
+  <div id="top10"><p>Carregando ranking...</p></div>
+</section>
+
+<section class="secao">
+  <h1>⚽ Jogos do dia</h1>
+  <p>Escolha uma partida para consultar a previsão disponível.</p>
+  <button onclick="carregarJogos()">ATUALIZAR JOGOS</button>
+  <div id="lista"><p>Carregando partidas...</p></div>
+</section>
 
 <div class="card">
   <h2>📊 Análise responsável</h2>
@@ -49,6 +63,7 @@ footer{margin-top:35px;color:#71869a;font-size:12px;text-align:center}
 
 <script>
 const lista = document.getElementById("lista");
+const top10 = document.getElementById("top10");
 
 function escapar(texto) {
   return String(texto ?? "").replace(/[&<>"']/g, c => ({
@@ -57,8 +72,59 @@ function escapar(texto) {
   })[c]);
 }
 
+function horario(data) {
+  return new Date(data).toLocaleTimeString("pt-BR", {
+    hour:"2-digit",
+    minute:"2-digit",
+    timeZone:"America/Sao_Paulo"
+  });
+}
+
+async function carregarTop10() {
+  top10.innerHTML = "<p>Selecionando os melhores jogos...</p>";
+
+  try {
+    const resposta = await fetch("/api/top10");
+    const dados = await resposta.json();
+
+    if (!resposta.ok) throw new Error(dados.error || "Erro no ranking.");
+
+    const jogos = dados.ranking || [];
+
+    if (!jogos.length) {
+      top10.innerHTML = "<p>Nenhuma partida com previsão suficiente para o ranking.</p>";
+      return;
+    }
+
+    top10.innerHTML = jogos.map((jogo, i) => `
+      <div class="jogo top-jogo">
+        <div class="posicao">#${i + 1}º MELHOR JOGO</div>
+        <div class="info">
+          <span>${escapar(jogo.campeonato)}</span>
+          <span>${horario(jogo.horario)}</span>
+        </div>
+        <div class="times">
+          <span>${escapar(jogo.casa)}</span>
+          <span class="vs">VS</span>
+          <span>${escapar(jogo.fora)}</span>
+        </div>
+        <p>Nota de favoritismo</p>
+        <div class="nota">${escapar(jogo.nota)}%</div>
+        <p><b>Previsão:</b> ${escapar(jogo.previsao)}</p>
+        <p class="muted">Critério: maior percentual entre casa, empate e fora. Não representa probabilidade de acerto.</p>
+        <button onclick="analisarPorId(${Number(jogo.fixture)}, this)">ANALISAR JOGO</button>
+        <div class="resultado"></div>
+      </div>
+    `).join("");
+
+  } catch (erro) {
+    top10.innerHTML = `<p>Não foi possível carregar o TOP 10: ${escapar(erro.message)}</p>`;
+  }
+}
+
 async function carregarJogos() {
   lista.innerHTML = "<p>Buscando jogos...</p>";
+
   try {
     const resposta = await fetch("/api/fixtures");
     const dados = await resposta.json();
@@ -66,6 +132,7 @@ async function carregarJogos() {
     if (!resposta.ok) throw new Error(dados.error || "Erro ao buscar jogos.");
 
     const jogos = dados.response || [];
+
     if (!jogos.length) {
       lista.innerHTML = "<p>Nenhum jogo encontrado para hoje.</p>";
       return;
@@ -76,10 +143,6 @@ async function carregarJogos() {
       const casa = escapar(jogo.teams.home.name);
       const fora = escapar(jogo.teams.away.name);
       const campeonato = escapar(jogo.league.name);
-      const hora = new Date(jogo.fixture.date).toLocaleTimeString("pt-BR", {
-        hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"
-      });
-      const status = escapar(jogo.fixture.status.short);
       const placar = jogo.goals.home !== null
         ? `${jogo.goals.home} x ${jogo.goals.away}`
         : "VS";
@@ -88,41 +151,41 @@ async function carregarJogos() {
         <div class="jogo">
           <div class="info">
             <span>${campeonato}</span>
-            <span>${hora} · ${status}</span>
+            <span>${horario(jogo.fixture.date)}</span>
           </div>
           <div class="times">
             <span>${casa}</span>
             <span class="vs">${placar}</span>
             <span>${fora}</span>
           </div>
-          <button onclick="analisar(${id}, this)">ANALISAR JOGO</button>
+          <button onclick="analisarPorId(${id}, this)">ANALISAR JOGO</button>
           <div class="resultado"></div>
         </div>`;
     }).join("");
 
   } catch (erro) {
-    lista.innerHTML = `<p>Não foi possível carregar os jogos: ${escapar(erro.message)}</p>`;
+    lista.innerHTML = `<p>Erro ao carregar jogos: ${escapar(erro.message)}</p>`;
   }
 }
 
-async function analisar(id, botao) {
+async function analisarPorId(id, botao) {
   const resultado = botao.nextElementSibling;
   botao.disabled = true;
   botao.textContent = "ANALISANDO...";
   resultado.style.display = "block";
-  resultado.innerHTML = "<p>Consultando previsão da partida...</p>";
+  resultado.innerHTML = "<p>Consultando previsão...</p>";
 
   try {
     const resposta = await fetch("/api/analysis?fixture=" + encodeURIComponent(id));
     const dados = await resposta.json();
 
     if (!resposta.ok) {
-      throw new Error(dados.error || "Não há previsão disponível.");
+      throw new Error(dados.error || "Previsão indisponível.");
     }
 
     const previsao = dados.predictions || {};
     const gols = previsao.goals || {};
-    const percentuais = previsao.percent || {};
+    const percent = previsao.percent || {};
     const vencedor = previsao.winner || {};
 
     resultado.innerHTML = `
@@ -130,13 +193,12 @@ async function analisar(id, botao) {
       <p><b>Possível vencedor:</b> ${escapar(vencedor.name || "Sem previsão")}</p>
       <p><b>Conselho da API:</b> ${escapar(previsao.advice || "Não disponível")}</p>
       <p><b>Gols estimados:</b> Casa ${escapar(gols.home ?? "—")} · Fora ${escapar(gols.away ?? "—")}</p>
-      <p><b>Percentuais informados pela API:</b></p>
-      <p>Casa: ${escapar(percentuais.home || "—")} · Empate: ${escapar(percentuais.draw || "—")} · Fora: ${escapar(percentuais.away || "—")}</p>
+      <p><b>Percentuais:</b> Casa ${escapar(percent.home || "—")} · Empate ${escapar(percent.draw || "—")} · Fora ${escapar(percent.away || "—")}</p>
       <hr>
       <p><b>Cartões:</b> Sem previsão disponível neste retorno.</p>
       <p><b>Escanteios:</b> Sem previsão disponível neste retorno.</p>
       <p><b>Marcadores:</b> Sem previsão individual disponível neste retorno.</p>
-      <p class="muted">Estas informações são previsões da API, não garantias de resultado. Não há entrada recomendada quando faltam dados.</p>
+      <p class="muted">Previsões não são garantias de resultado. Sem dados suficientes, não há entrada recomendada.</p>
     `;
 
   } catch (erro) {
@@ -147,7 +209,9 @@ async function analisar(id, botao) {
   }
 }
 
+carregarTop10();
 carregarJogos();
 </script>
 </body>
-</html>
+  </html>
+  
